@@ -1,3 +1,7 @@
+### Gantt Chart:
+
+
+
 ### First iteration : 9 July - 19 July
 * Setup git and skeleton Django app
 * Do Grantt chart planning
