@@ -1,1 +1,1 @@
-Convulutional networks
+neural networks
