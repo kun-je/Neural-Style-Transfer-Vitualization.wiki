@@ -14,3 +14,14 @@ The output is what the computer thinks the image is.
 The most important layer in a convolutional neural network is the first convolutional layer and the output. The layer consists of a group of neutrons. The first layer is given an input of input image. 
 [Layers](https://miro.medium.com/max/2636/1*3fA77_mLNiJTSgZFhYnU0Q@2x.png)
 Each neutrons in the layer is identifying a certain pattern. The neutrons is represent with a number 0 - 1. This number represents how much the input image activates the neutron. 0 being little and going to 1 meaning the image is resembling something a lot like the pattern. This is similar to the way virtual cortex is working. This activation of these neutrons are feed into to the next set of neutrons (2nd layer) which triggers the output. The output is the neutron which identifies the class/object.
+
+Detailed:
+-> The process of neutron is to output a number. This number is from 0 - 1 which denotes how much the pattern resembles the given input (image)
+This is done by a simple calculation. 
+![1 neutron](https://miro.medium.com/max/1826/1*L9xLcwKhuZ2cuS8fF0ZjwA.png)
+This figure above shows how the neutron makes this calculation. The neutron is given fed in an activation of all the neutrons in the previous layer. (Input image if it's the first layer). 
+It combines this activation with weights to produce a number. Example is show below.
+w_1 a_1+w_2 a_2+w_3 a_3
+to produce a number. We put this number into a sigmoid calculation. The sigmoid function (calculation) allows things squeezes our number down between 0 - 1. We do this, as we only need to small scale to indicate how much the given activation/image resembles the pattern. 
+This is done through out the layers until we get our given results.
+The output is how much we think the activation from the previous layer resembles a classification of images.
