@@ -12,7 +12,7 @@ To understand easier were are going to be using a top-down approach. To visual t
 To dive in a bit deeper think we need to think about how a given input image is arranged. A image is made up of bits. Each bits has 256 combinations of bits to represent the given pixel. An image of 32 * 32 would have 1024 pixels representing it. These pixels are arranged as an array of numbers. With the array is the bit representation of each pixel.
 The output is what the computer thinks the image is. 
 The most important layer in a convolutional neural network is the first convolutional layer and the output. The layer consists of a group of neutrons. The first layer is given an input of input image. 
-[Layers](https://miro.medium.com/max/2636/1*3fA77_mLNiJTSgZFhYnU0Q@2x.png)
+![Layers](https://miro.medium.com/max/2636/1*3fA77_mLNiJTSgZFhYnU0Q@2x.png)
 Each neutrons in the layer is identifying a certain pattern. The neutrons is represent with a number 0 - 1. This number represents how much the input image activates the neutron. 0 being little and going to 1 meaning the image is resembling something a lot like the pattern. This is similar to the way virtual cortex is working. This activation of these neutrons are feed into to the next set of neutrons (2nd layer) which triggers the output. The output is the neutron which identifies the class/object.
 
 Detailed:
