@@ -7,4 +7,5 @@
 * Setup git and skeleton Django app
 * Do Grantt chart planning
 * Design how webpage will look like(roughly)
-* Doing research on NST, CNN, and DNN
+* Doing research and write on NST, CNN, and DNN in wiki
+* some implementation
