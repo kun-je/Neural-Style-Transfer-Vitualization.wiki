@@ -25,3 +25,9 @@ w_1 a_1+w_2 a_2+w_3 a_3
 to produce a number. We put this number into a sigmoid calculation. The sigmoid function (calculation) allows things squeezes our number down between 0 - 1. We do this, as we only need to small scale to indicate how much the given activation/image resembles the pattern. 
 This is done through out the layers until we get our given results.
 The output is how much we think the activation from the previous layer resembles a classification of images.
+
+# Gradient descent 
+We have formed some sort of idea of how neural networks work. The way each activation of a neutrons is an input to another layer of neutrons, just as shown on figure one above. Each activation of neutrons from the previous layer is used as a input to each neutrons in the next layer this is combines with with the weights to produce an activation.
+![Figure 3](https://dzone.com/storage/temp/5953103-artificialneuron.jpg)
+As shown in figure 3 we would calculate the activation of the neutron with o(w1a1+w2a2+w3a3+...w6a6). The o(x) is a sigmoid futon to allow our number to range from 0-1. 
+Each weight can be viewed as a pattern/filter we want to have. The process of learning is finding out what these weights and biases should be.   The key idea is to show the network a bunch of training data, along with labels on what the data should be. At first these weights and biases are completely random we would need to adjust them as we get more training data, and correspond the adjustments with the labels of the data.
