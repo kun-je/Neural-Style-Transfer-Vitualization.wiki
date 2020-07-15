@@ -26,7 +26,7 @@ to produce a number. We put this number into a sigmoid calculation. The sigmoid 
 This is done through out the layers until we get our given results.
 The output is how much we think the activation from the previous layer resembles a classification of images.
 
-# Gradient descent 
+# -> Gradient descent 
 We have formed some sort of idea of how neural networks work. The way each activation of a neutrons is an input to another layer of neutrons, just as shown on figure one above. Each activation of neutrons from the previous layer is used as a input to each neutrons in the next layer this is combines with with the weights to produce an activation.
 ![Figure 3](https://dzone.com/storage/temp/5953103-artificialneuron.jpg)
 
@@ -79,12 +79,15 @@ A negative indicates the function therefore it's a positive gradient. A simple e
 This is the idea of gradient descent: 
 
 `Gradient descent is a first-order iterative optimization algorithm for finding a local minimum of a differentiable function. To find a local minimum of a function using gradient descent, we take steps proportional to the negative of the gradient of the function at the current point.`
-# Backpropagation
+## -> Backpropagation
 Backpropogation is an algorithm for computing the gradient. The size of each input in the cost function tells you how sensitive the cost function is to each weight and bias. For example when we compute a negative gradient 
 where w0 = 0.2; w2=3.23
 c'(w0+w2...wn) = 2.3 the way you would interpret that is that the cost of w2 is 32x more sensitive than than w0. The way you interpret that is if you where to adjust w2 to preferably left (as where heading towards the minimum point). This cost is 32x times more sensitive to w2. 
 As the cost function involves averaging a certain cost per example is over 10,000 of training data. **The way we adjust the weights and bias for a single gradient step also depends on every single example.** The weights and bias should we choose to change should be protionate to how far we are away from our target value. 
 When adjusting inputs we can change the 
-1. activations value 
+1. activations value proportional to weights
 2. bias
-3. weights 
+3. weights value proportional to activations
+We propagate backwards, by considering all the nudges you want in the last layer. Then once you have those you can recursively apply the relevant weights and bias on the previous layers.
+[Video explaining ](<iframe width="560" height="315" src="https://www.youtube.com/embed/Ilg3gGewQ5U?start=290" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>)
+
