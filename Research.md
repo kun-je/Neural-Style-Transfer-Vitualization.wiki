@@ -89,5 +89,5 @@ When adjusting inputs we can change the
 2. bias
 3. weights value proportional to activations
 We propagate backwards, by considering all the nudges you want in the last layer. Then once you have those you can recursively apply the relevant weights and bias on the previous layers.
-[Video explaining ]
+[Video explaining ](https://youtu.be/Ilg3gGewQ5U?t=220)
 The cost function calculates the average cost for all our training data. This may take a long time to compute the each single cost of the training data, average it then apply adjustment corresponding to the gradient. We then apply the nudges to the previous layer based on what the adjust made in the output layer. This all seems tedious. This is why we put our training data into mini batches. We then backpropgate but instead applying these on mini batches. Our network would then begin to converge to a local minimum.
