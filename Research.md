@@ -36,20 +36,27 @@ Each weight can be viewed as a pattern/filter we want to have. The process of le
 A way to find out how much we need to adjust is by using the cost function:
 ![Figure 4](https://miro.medium.com/max/730/0*MdRLxfy4GbQlv97V.)
 
-Before looking at the formula too much, we need to gain an understanding. The cost function is a way of finding out how to adjust the weights and bias. This is done by looking the last layer of the convolutional network and being the outputs which they give. This is done by taking the output value from the value we actually want. For example if we had 2 images we wanted to define; cat and dog. We input the first training data of an image of a cat. We then get this output for each Neutron: 0.2 for the first neutron indicating its a cat and 0.5 for the second indicating it's a dog. Given that the algorithm does not know anything, the output for the first training data is random. We would then adjust this by taking it away the output value from its target value and square it such as: (1-0.2)^2+(0-0.5)^2. The 1/n denoted in the formula means we have loads of training and we need to average out the sum what each neutrons gives to the each of training data. The cost function returns one value. 
+Before looking at the formula too much, we need to gain an understanding. The cost function is a way of finding out how to adjust the weights and bias. This is done by looking the last layer of the convolutional network and being the outputs which they give. This is calculated by taking the output value from the value we actually want. For example if we had 2 images we wanted to define; cat and dog. We input the first training data of an image of a cat. We then get this output for each Neutron: 0.2 for the first neutron indicating its a cat and 0.5 for the second neutron indicating it's a dog. Given that the algorithm does not know anything, we can see the output for the first training data is random [0.2, 0.5]. The cost function is then applied by taking the output value from its target value and square it such as: (1-0.2)^2+(0-0.5)^2. The 1/n denoted in the formula means we have loads of training and we need to average out the sum what each neutrons gives to the each of training data. 
+
+***
+
+The cost function returns one value. 
 The higher the cost function indicates we are far off the actually prediction of the label. In other words completely bad. A low cost function indicates we are heading towards the minimum value. 
 Therefore we want to find the minimum value. To find the minimum value we would have to use the derivative. Since we want the minimum value we have to look a negative gradient. 
 For example such function such as f(x)=2x^2-24x would provide the derivative of f'(x) = 4x-24. Here 4x-12 = 0; 4x=24; x= 6 f'(6) = 4*3-12; f'(6) = 12 indicating we have a negative gradient. However our cost function is more complex than that, to find the minimum point. Therefore we need to input certain numbers (our weights and bias into the derivative of the cost function) to make estimations of what the minimum is. We are looking for a negative gradient of this cost function; where by were looking at all of this input which would produce a negative gradient. This would indicate how you need to change all of these weights and bias to efficiently decrease the cost. 
 For example we are looking at:
 * c(w0, w1, w2, w3,...wn) = x
-* we want to make x smaller we do that by providing the dervative.
+* we want to make x smaller we do that by providing the derivative of the cost function
 * the derivative is c'(w0,w1,w2,w3,...wn)
-* we want c'(w0,w1,w2,w3,...wn) = positive; a positive number indicates where the function is decreasing => this is where the gradient is negative
+* we want c'(w0,w1,w2,w3,...wn) = positive x; a positive number indicates where the function is decreasing => this is where the gradient is negative
 * Examples of increasing and decreasing functions:
-[Figure 5](https://www.math24.net/wp-content/uploads/2019/04/increasing-function-definition.svg)
+![Figure 5](https://www.math24.net/wp-content/uploads/2019/04/increasing-function-definition.svg)
 Here the function is increasing, indicating the direction of steepest decent => negative gradient
-* we put our weight in the derivative of the cost function which leads to a positive. c'(w0,w1,w2,w3,...wn) = positive, taking the negative of the gradient gives you that decreases the function most quickly; or we can adjust shift the inputs right to go to the negative gradient. 
-* we adjust the weights with the new inputs this provides a negative gradient c'(w0,w1,w2,w3,...wn) = negative. However we are not at the minimum point yet, so we shift our input left until we converge to a local minimum
+* we put our weight in the derivative of the cost function which leads to a positive. c'(w0,w1,w2,w3,...wn) = negative,
+A negative indicates the function therefore it's a positive gradient. A simple example of a decreasing function can be shown below:
+![Figure 6](Fhttps://www.math24.net/wp-content/uploads/2019/04/decreasing-functions-definition.svg)
+ Taking the negative of the gradient gives decreases the function most quickly and changes the inputs; or we can adjust shift the inputs right to move towards negative gradient. 
+* we adjust the weights with the new inputs this provides a negative gradient c'(w0,w1,w2,w3,...wn) = positive. However we are not at the minimum point yet, so we shift our input left until we converge to a local minimum
 This is the idea of gradient descent: 
 `Gradient descent is a first-order iterative optimization algorithm for finding a local minimum of a differentiable function. To find a local minimum of a function using gradient descent, we take steps proportional to the negative of the gradient of the function at the current point.`
-# Backpropgation
+# Backpropagation
