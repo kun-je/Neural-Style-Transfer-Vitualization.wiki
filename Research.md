@@ -38,26 +38,26 @@ A way to find out how much we need to adjust is by using the cost function:
 
 Before looking at the formula too much, we need to gain an understanding. The cost function is a way of finding out how to adjust the weights and bias. This is done by looking the last layer of the convolutional network and being the outputs which they give. This is calculated by taking the output value from the value we actually want. For example if we had 2 images we wanted to define; cat and dog. We input the first training data of an image of a cat. We then get this output for each Neutron: 0.2 for the first neutron indicating its a cat and 0.5 for the second neutron indicating it's a dog. Given that the algorithm does not know anything, we can see the output for the first training data is random [0.2, 0.5]. The cost function is then applied by taking the output value from its target value and square it such as: (1-0.2)^2+(0-0.5)^2. The 1/n denoted in the formula means we have loads of training and we need to average out the sum what each neutrons gives to the each of training data. 
 
-A single training cost is defined as 
-cat1 |
-======
-|0.2 |  = neuro_1: (1-0.2)^2
-======
-|0.1 |  = neuro_2: (0-0.1)^2
-cat1 single cost = neuro_1 + neuro_2
+A single training cost is defined as:
+
+    cat1 |
+    ======
+    |0.2 |  = neuro_1: (1-0.2)^2
+    ======
+    |0.1 |  = neuro_2: (0-0.1)^2
+    cat1 single cost = neuro_1 + neuro_2>
 
 1/n denotes the average cost over 10,000 of our training example
+    
+    cat1 |dog2|dog3|cat4|cat5..cat/dogn
+    ==============================
+    |0.2 |0.3 |0.5 |0.6 |0.2 | j    = neuro_1: (1-0.2)^2+(1-0.3)^2+(1-0.5)^2+(1-0.6)^2+(1-0.2)^2+...(1-j) )
+    ==============================
+    |0.1 |0.3 |0.0 |0.8 |0.1 | j    = neuro_2: (0-0.1)^2+(0-0.3)^2+(0-0.0)^2+(0-0.8)^2+(0-0.1)^2+...(1-j) )
 
-cat1 |dog2|dog3|cat4|cat5..cat/dogn
-==============================
-|0.2 |0.3 |0.5 |0.6 |0.2 | j    = neuro_1: (1-0.2)^2+(1-0.3)^2+(1-0.5)^2+(1-0.6)^2+(1-0.2)^2+...(1-j) )
-==============================
-|0.1 |0.3 |0.0 |0.8 |0.1 | j    = neuro_2: (0-0.1)^2+(0-0.3)^2+(0-0.0)^2+(0-0.8)^2+(0-0.1)^2+...(1-j) )
-
-(neuro_1 + neuro_2)*1/n 
-or you can view this equation as
-(cat1 single cost + dog2 single cost + dog3 single cost + cat4 single cost + cat5 single cost + cat/dogn single cost)1/n
-
+    (neuro_1 + neuro_2)*1/n or you can view this equation as:
+    (cat1 single cost + dog2 single cost + dog3 single cost + cat4 single cost + cat5 single cost + cat/dogn single cost)1/n
+    
 
 The cost function returns one value. 
 The higher the cost function indicates we are far off the actually prediction of the label. In other words completely bad. A low cost function indicates we are heading towards the minimum value. 
@@ -73,9 +73,10 @@ For example we are looking at:
 Here the function is increasing, indicating the direction of steepest decent => negative gradient
 * we put our weight in the derivative of the cost function which leads to a positive. c'(w0,w1,w2,w3,...wn) = negative,
 A negative indicates the function therefore it's a positive gradient. A simple example of a decreasing function can be shown below:
-![Figure 6](Fhttps://www.math24.net/wp-content/uploads/2019/04/decreasing-functions-definition.svg)
+![Figure 6](https://www.math24.net/wp-content/uploads/2019/04/decreasing-functions-definition.svg)
  Taking the negative of the gradient gives decreases the function most quickly and changes the inputs; or we can adjust shift the inputs right to move towards negative gradient. 
 * we adjust the weights with the new inputs this provides a negative gradient c'(w0,w1,w2,w3,...wn) = positive. However we are not at the minimum point yet, so we shift our input left until we converge to a local minimum
 This is the idea of gradient descent: 
+
 `Gradient descent is a first-order iterative optimization algorithm for finding a local minimum of a differentiable function. To find a local minimum of a function using gradient descent, we take steps proportional to the negative of the gradient of the function at the current point.`
 # Backpropagation
