@@ -15,3 +15,4 @@
 * Finish content loss and style loss
 * Finish gram matrix
 * Start base page for html
+* finish writing functional and non-functional requirements
